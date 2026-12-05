@@ -237,7 +237,7 @@ date: 2024-08-07
     }
     ```
 
-21. `switch` 문에서 `default:` 케이스가 절대 실행될 일이 없는 경우, `default:` 안에 `assert (false)` 란 코드를 추가하거나 예외를 던진다.
+21. `switch` 문에서 `default:` 케이스가 절대 실행될 일이 없는 경우, `default:` 안에 `assert (false);` 코드를 추가하거나 예외를 던진다.
 
     ```java
     switch (type) {
