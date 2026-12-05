@@ -57,7 +57,7 @@ date: 2024-08-09
         void doSomething();
     ```
 
-1. 단, 단순히 부울(bool) 상태를 반환하는 메서드의 동사 부분은 최대한 `Is`, `Can`, `Has`, `Should`를 사용하되 그러는 것이 부자연스러울 경우에는 상태를 나타내는 다른 3인칭 단수형 동사를 사용한다.
+1. 단, 단순히 부울(`bool`) 상태를 반환하는 메서드의 동사 부분은 최대한 `Is`, `Can`, `Has`, `Should`를 사용하되 그러는 것이 부자연스러울 경우에는 상태를 나타내는 다른 3인칭 단수형 동사를 사용한다.
 
     ```cpp
     public:
@@ -65,7 +65,7 @@ date: 2024-08-09
         bool HasChild(const Person& person) const;
         bool CanAccept(const Person& person) const;
         bool ShouldDelete(const Person& person) const;
-        bool Exists(Person& person) const;
+        bool Exists(const Person& person) const;
    ```
 
 1. 상수 또는 `#define` 으로 정의된 상수의 이름은 모두 대문자로 하되 밑줄로 각 단어를 분리한다.
@@ -76,7 +76,7 @@ date: 2024-08-09
 
 1. 네임스페이스는 모두 소문자로 작성한다.
     ```cpp
-    namespace abc{};
+    namespace abc{}
     ```
 
 1. 부울(boolean)형 변수는 앞에 `b`를 붙인다.
@@ -96,7 +96,7 @@ date: 2024-08-09
     {
         North,
         South
-    }
+    };
     ```
 
 1. 클래스 멤버 변수명은 앞에 `m`을 붙인다.
@@ -129,7 +129,7 @@ date: 2024-08-09
     uint32_t GetAge() const;
     ```
 
-1. 단순히 반복문에 사용되는 변수가 아닌 경우엔 `i`, `e` 같은 변수명 대신 `index`, `employee `처럼 변수에 저장되는 데이터를 한 눈에 알아볼 수 있는 변수명을 사용한다.
+1. 단순히 반복문에 사용되는 변수가 아닌 경우엔 `i`, `e` 같은 변수명 대신 `index`, `employee` 처럼 변수에 저장되는 데이터를 한 눈에 알아볼 수 있는 변수명을 사용한다.
 
 1. 뒤에 추가적인 단어가 오지 않는 경우 줄임말은 모두 대문자로 표기한다.
 
@@ -169,7 +169,7 @@ date: 2024-08-09
     }
     ```
 
-1. 외부 헤더 파일을 인클루드 할 때는 `#include<>` 을 사용. 자체적으로 만든 헤더 파일을 인클루드 할 때는 `#include ""` 를 사용한다.
+1. 외부 헤더 파일을 인클루드 할 때는 `#include <>` 을 사용하며, 자체적으로 만든 헤더 파일을 인클루드 할 때는 `#include ""` 를 사용한다.
 
 1. 외부 헤더 파일을 먼저 인클루드한 뒤, 내부 헤더 파일을 인클루드 한다. 인클루드를 할  때, 가능하다면 알파벳 순서를 따른다.
 
@@ -184,13 +184,13 @@ date: 2024-08-09
 
 1. 지역 변수를 선언할 때는 그 지역 변수를 사용하는 코드와 동일한 줄에 선언하는 것을 원칙으로 한다.
 
-1. `double`이 반드시 필요한 경우가 아닌 이상 부동 소수점 값에 `f`를 붙여준다
+1. `double`이 반드시 필요한 경우가 아닌 이상, 부동 소수점 상수값 뒤에 `f`를 붙인다.
 
     ```cpp
     float f = 0.5f;
     ```
 
-1. switch case 문에는 항상 `default:`를 넣는다.
+1. switch-case 문에는 항상 `default:`를 넣는다.
     ```cpp
     switch (number)
     {
@@ -221,7 +221,7 @@ date: 2024-08-09
     }
     ```
 
-1. default case가 절대 실행될 일이 없는 경우, default case 안에 Assert(false); 란 코드를 추가한다. Assert()를 직접 구현하면 그 안에서 릴리즈 빌드 시 최적화 힌트를 추가할 수 있다.
+1. default case가 절대 실행될 일이 없는 경우, default case 안에 `Assert(false);` 코드를 추가한다. Assert()를 직접 구현하면 그 안에서 릴리즈 빌드 시 최적화 힌트를 추가할 수 있다.
 
     ```cpp
     switch (type)
@@ -272,14 +272,14 @@ date: 2024-08-09
     const Anim* GetAnimByName(const char* name) const;
     ````
 
-1. `const 반환을 위한 `함수 오버로딩은 허용한다.
+1. `const 반환을 위한` 함수 오버로딩은 허용한다.
 
     ```cpp 
     Anim* GetAnimByIndex(const int index);
     const Anim* GetAnimByIndex(const int index) const;
     ```
 
-1. `const_cast`를 직접적으로 사용하지 않는다. 대신 `const`인 개체를 수정 가능한 형태로 변환해서 반환하는 함수를 만든다.
+1. `const_cast`를 직접적으로 사용하지 않는다. 대신 `const`인 개체를 수정 가능한 형태로 변환 후 반환하는 함수를 만든다.
 
 1. 클래스는 각각 독립된 소스 파일에 있어야 한다. 단, 작은 클래스 몇 개를 한 파일 안에 같이 넣어두는 것이 상식적일 경우 예외를 허용한다.
 
@@ -320,9 +320,9 @@ date: 2024-08-09
 
 1. memset, memcpy, memmove와 같은 메모리 연산 역시 우리 고유의 MemSet, MemCpy, MemMove 키워드를 통해 호출해야 한다.
 
-1. 어떤 이유로든 매개변수로 `nullptr`가 넘어올 수 있는 경우가 아니라면, 포인터 대신 참조자( & )를 사용하는 것을 원칙으로 한다. (예외는 다음 항목을 참고)
+1. 어떤 이유로든 매개변수로 `nullptr`가 넘어올 수 있는 경우가 아니라면, 포인터 대신 참조자( `&` )를 사용하는 것을 원칙으로 한다. (예외는 다음 항목을 참고)
 
-1. 함수에서 매개변수를 통해 값을 반환할 때(out 매개변수)는 포인터를 사용하며, 매개변수 이름 앞에 out을 붙인다.
+1. 함수에서 매개변수를 통해 값을 반환할 때(out 매개변수)는 포인터를 사용하며, 매개변수 이름 앞에 `out`을 붙인다.
 
     **함수:**
     ```cpp
@@ -338,7 +338,7 @@ date: 2024-08-09
     GetScreenDimension(&width, &height);
     ```
 
-1. 위 항목의 out 매개 변수는 반드시 null이 아니어야 한다. (함수 내부에서 if 문 대신 assert를 사용할 것)
+1. 위 항목의 out 매개 변수는 반드시 `NULL`, `nullptr` 이 아니어야 한다. (함수 내부에서 if 문 대신 assert를 사용할 것)
     ```cpp
     void GetScreenDimension(uint32_t* const outWidth, uint32_t* const  outHeight)
     {
@@ -431,7 +431,7 @@ date: 2024-08-09
 
 1. 지역 객체를 반환할 때 [NRVO](https://docs.microsoft.com/en-us/previous-versions/ms364057(v=vs.80))의 이점을 활용한다. 이는 함수 내에 하나의 return문 만 쓴다는 것을 의미하며, 이것은 값으로 객체를 반환할 때만 적용된다.
 
-1. struct나 class에서 초기화 후 값 변경을 막으려고 const 멤버 변수를 쓰지 않는다. 참조(&) 멤버변수의 경우도 마찬가지
+1. struct나 class에서 초기화 후 값 변경을 막으려고 const 멤버 변수를 쓰지 않는다. 참조(`&`) 멤버변수의 경우도 마찬가지이다.
 
 1. 멤버 변수를 초기화할 때는 초기화 리스트를 사용하는 것을 기본으로 한다. 
 
@@ -443,9 +443,9 @@ date: 2024-08-09
 
 1. 탭(tab)은 비주얼 스튜디오 기본값을 사용하며, 비주얼 스튜디오를 사용하지 않을 시 띄어쓰기 4칸을 탭으로 사용한다.
 
-1. 중괄호( { )를 열 때는 언제나 새로운 줄에 연다.
+1. 중괄호( `{` )를 열 때는 언제나 새로운 줄에 연다.
 
-1. 중괄호 안( { } )에 코드가 한 줄만 있더라도 반드시 중괄호를 사용한다.
+1. 중괄호 안( `{ }` )에 코드가 한 줄만 있더라도 반드시 중괄호를 사용한다.
 
     ```cpp
     if (bSomething)
