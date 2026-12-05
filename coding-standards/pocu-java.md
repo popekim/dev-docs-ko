@@ -218,7 +218,7 @@ date: 2024-08-07
     }
     ```
 
-20. `switch` / `case` 문 끝에 `break`를 넣지 않고 그 바로 아래 `case` 문의 코드를 실행하고 싶은 경우 `// intentional fallthrough` 라는 주석을 추가한다.
+20. `switch` / `case` 문 끝에 `break`를 넣지 않고 그 바로 아래 `case` 문의 코드를 실행하고 싶은 경우 `// intentional fallthrough` 라는 주석을 추가한다. 단, case 문 안에 코드가 없는 경우는 예외이다.
 
     ```java
     switch (number) {
@@ -229,7 +229,6 @@ date: 2024-08-07
             doFallthrough();
             break;
         case 2:
-            break;
         case 3:
             doNotFallthrough();
             break;
