@@ -55,7 +55,7 @@ date: 2024-08-07
 
     ```java
     public class Person {
-        int mHeight; // 기본 (패키지) 접근 권한
+        int height; // 기본 (패키지) 접근 권한
         private int age;
 
         public int getAge() {
@@ -174,7 +174,7 @@ date: 2024-08-07
 15. 줄임말(축약어)를 변수 및 메서드 명에 사용할 때는 기타 단어들과 동일하게 사용한다. 즉, 파스칼 표기법을 따르는 경우에는 오직 첫 번째 글자만 대문자로 바꾸며, 카멜 표기법을 따르는 경우에는 두 번째 단어부터 첫 번째 글자만 대문자로 바꾼다.
 
     ```java
-    int orderId
+    int orderId;
     String httpAddress;
     String myHttp;
     ```
@@ -194,7 +194,7 @@ date: 2024-08-07
         private String name;
 
         public String getName();
-        public String setName(String name);
+        public void setName(String name);
     }
     ```
 
@@ -229,6 +229,7 @@ date: 2024-08-07
             doFallthrough();
             break;
         case 2:
+            break;
         case 3:
             doNotFallthrough();
             break;
@@ -315,7 +316,7 @@ date: 2024-08-07
     }
     ```
 
-27. 특정 조건이 반드시 충족되어야 한다고 가정(assertion)하고 짠 코드 모든 곳에 `assert`를 사용한다. `assert`는 복구 불가능한 조건이다.(예: 대부분의 메서드는 다음과 같은 `assert`를 가질 수도... `assert (parameter != null)`)
+27. 특정 조건이 반드시 충족되어야 한다고 가정(assertion)하고 짠 코드 모든 곳에 `assert`를 사용한다. `assert`는 복구 불가능한 조건이다.(예: 대부분의 메서드는 다음과 같은 `assert`를 가질 수도... `assert (parameter != null);`)
 
 28. `assert`를 사용할 때는 표현식을 소괄호로 감싼다.
 
@@ -326,7 +327,7 @@ date: 2024-08-07
 
     **올바른 방식:**
     ```java
-    assert (x > 5 && x < 0) : "Custom message"
+    assert (x > 5 && x < 0) : "Custom message";
     ```
 
 29. 비트 플래그 열거형은 이름 뒤에 `Flags`를 붙인다.
@@ -352,7 +353,7 @@ date: 2024-08-07
     }
     ```
 
-31. `var` 키워드를 사용하지 않으려 노력한다. 단, 대입문의 우항에서 자료형이 명확하게 드러나는 경우, 또는 데이터형이 중요하지 않은 경우는 예외를 허용한다..  `IIterable`/`ICollection`에 `var`를 사용하거나 우항의 `new` 키워드를 통해 어떤 개체가 생성되는지 알 수 있는 등이 허용되는 경우의 좋은 예이다.
+31. `var` 키워드를 사용하지 않으려 노력한다. 단, 대입문의 우항에서 자료형이 명확하게 드러나는 경우, 또는 데이터형이 중요하지 않은 경우는 예외를 허용한다.  `IIterable`/`ICollection`에 `var`를 사용하거나 우항의 `new` 키워드를 통해 어떤 개체가 생성되는지 알 수 있는 등이 허용되는 경우의 좋은 예이다.
 
     ```java
     var text = "string obviously"; // Okay
