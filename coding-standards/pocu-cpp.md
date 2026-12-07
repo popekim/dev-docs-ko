@@ -506,7 +506,7 @@ date: 2024-08-09
 
 1. `반복자` 나 `new` 키워드가 같은 줄에 있어서, 어떤 개체가 만들어지는 지 명확하게 드러나는 경우가 아니라면 `auto` 키워드를 사용하지 않는다.
 
-8. `std::move` 를 사용하여 수동으로 반환 값을 최적화하지 않는다. 이럴 경우, [자동 NRVO 최적화](https://msdn.microsoft.com/en-us/library/ms364057(v=vs.80).aspx )가 적용되지 않는다.
+1. `std::move`를 사용하여 수동으로 반환 값을 최적화하지 않는다. 이럴 경우, [자동 NRVO 최적화](https://msdn.microsoft.com/en-us/library/ms364057(v=vs.80).aspx )가 적용되지 않는다.
 
 1. 이동 생성자(move constructor)와 이동 대입 연산자(move assignment operator)를 사용해도 된다.
 
