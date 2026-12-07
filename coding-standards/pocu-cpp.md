@@ -1,6 +1,6 @@
 ---
 title: "POCU 아카데미용 C++ 코딩 표준"
-date: 2024-08-09
+date: 2026-12-07
 ---
 
 본 코딩 표준은 [Pope Kim의 C++ 코딩 표준](/ko/coding-standards/cpp)을 [POCU 아카데미](https://pocu.academy/ko/)에 적합하게 수정한 것입니다. 취소선(~~취소선~~) 표시가 된 항목들은 무시해주세요. 
@@ -401,7 +401,7 @@ date: 2024-08-09
 
 1. 모든 컴파일러 경고는 반드시 고친다.
 
-1. 변수 가리기(Variable shadowing)는 허용되지 않는다. 외부 변수가 동일한 이름을 사용중이라면 내부 변수에는 다른 이름을 사용한다.
+1. 변수 가리기(variable shadowing)는 허용되지 않는다. 외부 변수가 동일한 이름을 사용중이라면 내부 변수에는 다른 이름을 사용한다.
 
     ```cpp
     class SomeClass

@@ -1,11 +1,12 @@
 ---
 title: "C# 코딩 표준"
-date: 2024-02-02
+date: 2026-12-07
 ---
 
 * 원문(영어): [C# Coding Standards](/en/coding-standards/csharp)
 
 ## 머리말
+
 ### 기본 원칙
 
 1. 가독성을 최우선으로 삼는다. (대부분의 경우 코드 그 자체가 문서의 역할을 해야 함) 
@@ -15,11 +16,13 @@ date: 2024-02-02
 ### 참조문서
 
 이 코딩 표준은 아래의 코딩 표준들에서 영감을 얻었음.
+
 * [언리얼 엔진 4 코딩 표준](https://docs.unrealengine.com/latest/INT/Programming/Development/CodingStandard/)
 * [둠 3 코드 스타일과 규칙](ftp://ftp.idsoftware.com/idstuff/doom3/source/codestyleconventions.doc)
 * [IDesign C# 코딩 표준](http://www.idesign.net/downloads/getdownload/1985)
 
 ### IDE 도우미
+
 비주얼 스튜디오에 import할 수 있는 세팅은 [여기서](https://github.com/popekim/CodingStyle/tree/master/CSharp) 다운받을 수 있습니다.
 
 ## I. 메인 코딩 표준
@@ -50,7 +53,7 @@ date: 2024-02-02
    }
    ```
 
-1. 단, 단순히 부울(boolean) 상태를 반환하는 메서드의 동사 부분은 최대한 `Is`, `Can`, `Has`, `Should`를 사용하되 그러는 것이 부자연스러울 경우에는 상태를 나타내는 다른 3인칭 단수형 동사를 사용한다.
+1. 단, 단순히 부울( `bool` ) 상태를 반환하는 메서드의 동사 부분은 최대한 `Is`, `Can`, `Has`, `Should` 를 사용하되, 그러는 것이 부자연스러울 경우에는 상태를 나타내는 다른 3인칭 단수형 동사를 사용한다.
 
    ```cs
    public bool IsAlive(Person person);
@@ -69,7 +72,7 @@ date: 2024-02-02
    }
    ```
 
-1. public 메서드가 아닌 경우 카멜 표기법을 따른다. Visual Studio를 사용 시에는 별도의 스타일 규칙을 추가해야 할 수도 있음. ([자세한 설명](https://stackoverflow.com/questions/40856186/naming-rule-violation))
+1. public 메서드가 아닌 경우 카멜 표기법을 따른다. Visual Studio를 사용 시에는 별도의 스타일 규칙을 추가해야 할 수도 있다. ([자세한 설명](https://stackoverflow.com/questions/40856186/naming-rule-violation))
 
    ```cs
    private uint getAge()
@@ -134,7 +137,7 @@ date: 2024-02-02
     interface ISomeInterface;
     ```
 
-1. 열거형을 선언할 때는 앞에 `E`를 붙인다
+1. 열거형을 선언할 때는 앞에 `E` 를 붙인다.
 
     ```cs
     public enum EDirection
@@ -144,13 +147,13 @@ date: 2024-02-02
     }
     ```
 
-1. 구조체를 선언할 때는 앞에 `S`를 붙인다. 단, `readonly struct`일 때는 그렇지 아니한다
+1. 구조체를 선언할 때는 앞에 `S` 를 붙인다. 단, `readonly struct` 일 때는 그렇지 아니한다.
 
     ```cs
     public struct SUserID;
     ```
 
-1. `private` 멤버 변수명은 앞에 `m`을 붙이고 파스칼 표기법을 따른다
+1. `private` 멤버 변수명은 앞에 `m` 을 붙이고 파스칼 표기법을 따른다.
 
     ```cs
     public class Employee
@@ -160,7 +163,7 @@ date: 2024-02-02
     }
     ```
 
-1. 값을 반환하는 함수의 이름은 무엇을 반환하는지 알 수 있게 짓는다.
+1. 값을 반환하는 함수의 이름이 무엇을 반환하는지 알 수 있게 짓는다.
 
     ```cs
     public uint GetAge();
@@ -168,7 +171,7 @@ date: 2024-02-02
 
 1. 단순히 반복문에 사용되는 변수가 아닌 경우엔 `i`, `e` 같은 변수명 대신 `index`, `employee` 처럼 변수에 저장되는 데이터를 한 눈에 알아볼 수 있는 변수명을 사용한다.
 
-1. 뒤에 추가적인 단어가 오지 않는 경우 줄임말은 모두 대문자로 표기한다.
+1. 뒤에 추가적인 단어가 오지 않는 경우, 줄임말은 모두 대문자로 표기한다.
 
     ```cs
     public int OrderID { get; private set; }
@@ -197,9 +200,9 @@ date: 2024-02-02
     }
     ```
 
-1. 지역 변수를 선언할 때는 그 지역 변수를 사용하는 코드와 동일한 줄에 선언하는 것을 원칙으로 한다.
+1. 지역 변수를 선언할 때는, 그 지역 변수를 사용하는 코드와 동일한 줄에 선언하는 것을 원칙으로 한다.
 
-1. `double`이 반드시 필요한 경우가 아닌 이상 부동 소수점 값에 `f`를 붙여준다
+1. `double`이 반드시 필요한 경우가 아닌 이상, `float` 형 리터럴 상수 값 뒤에 `f` 를 붙인다.
 
     ```cs
     float f = 0.5F;
@@ -218,7 +221,7 @@ date: 2024-02-02
     }
     ```
 
-1. `switch` 문에서 `default:` 케이스가 절대 실행될 일이 없는 경우, `default:` 안에 `Debug.Fail()`을 추가한다.
+1. `switch` 문에서 `default:` 케이스가 절대 실행될 일이 없는 경우, `default:` 안에 `Debug.Fail();` 을 추가한다.
 
     ```cs
     switch (type)
@@ -232,7 +235,7 @@ date: 2024-02-02
     }
     ```
 
-1. 코드를 작성하면서 세운 모든 가정에 `Debug.Assert()`를 넣는다.
+1. 코드를 작성하면서 세운 모든 가정에 `Debug.Assert();` 를 넣는다.
 
 1. 재귀 함수는 이름 뒤에 `Recursive`를 붙인다.
 
@@ -291,7 +294,7 @@ date: 2024-02-02
     Human.Arm.cs
     ```
 
-1. 특정 조건이 반드시 충족되어야 한다고 가정(assertion)하고 짠 코드 모든 곳에 `assert`를 사용한다. `assert`는 복구 불가능한 조건이다.(예: 대부분의 함수는 다음과 같은 `assert`를 가질 수도... `Debug.Assert`(매개변수의 null 값 검사) )
+1. 특정 조건이 반드시 충족되어야 한다고 가정(assertion)하고 짠 코드 모든 곳에 `Assert` 를 사용한다. `Assert` 는 복구 불가능한 조건이다.(예: 대부분의 함수는 다음과 같은 `Assert` 를 가질 수도... `Debug.Assert(myParameter != null);` )
 
 1. 비트 플래그 열거형은 이름 뒤에 `Flags`를 붙인다.
 
@@ -348,7 +351,7 @@ date: 2024-02-02
 
 1. 따라서 내부 함수에서 예외(익셉션)를 던지지 않으려 노력한다. 예외는 경계에서만 처리하는 것을 원칙으로 한다.
 
-1. 위 규칙의 예외: `enum` 형을 `switch` 문에서 처리할 때 실수로 처리 안 한 `enum` 값을 찾기 위해 `default:` 케이스에서 예외를 던지는 것은 허용.
+1. 위 규칙의 예외: `enum` 형을 `switch` 문에서 처리할 때 실수로 처리 안 한 `enum` 값을 찾기 위해 `default:` 케이스에서 예외를 던지는 것은 허용한다.
 
     ```cs
     switch (accountType)
@@ -364,7 +367,7 @@ date: 2024-02-02
 
 1. 함수의 매개변수로 `null`을 허용하지 않는 것을 추구한다. 특히 `public` 함수일 경우 더욱 그러하다.
 
-1. `null` 값을 허용하는 매개변수를 사용할 경우 변수명 뒤에 `OrNull`를 붙인다
+1. `null` 값을 허용하는 매개변수를 사용할 경우 변수명 뒤에 `OrNull` 를 붙인다.
 
     ```cs
     public Anim GetAnim(string nameOrNull)
@@ -404,7 +407,7 @@ date: 2024-02-02
 
 1. 중괄호( `{` )를 열 때는 언제나 새로운 줄에 연다.
 
-1. 중괄호 안( `{ }` )에 코드가 한 줄만 있더라도 반드시 중괄호를 사용한다.
+1. 조건문 및 반복문 블록에 들어가는 코드가 1줄일 때, 언제나 중괄호( `{}` )를 사용한다.
 
    ```cs
    if (bSomething)

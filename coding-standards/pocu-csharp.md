@@ -1,6 +1,6 @@
 ---
 title: "POCU 아카데미용 C# 코딩 표준"
-date: 2024-02-02
+date: 2026-12-07
 ---
 
 본 코딩 표준은 [Pope Kim의 C# 코딩 표준](/ko/coding-standards/csharp)을 [POCU 아카데미](https://pocu.academy/ko/)에 적합하게 수정한 것입니다. 취소선(~~취소선~~) 표시가 된 항목들은 무시해주세요. 
@@ -301,7 +301,7 @@ date: 2024-02-02
     Human.Arm.cs
     ```
 
-1. 특정 조건이 반드시 충족되어야 한다고 가정(assertion)하고 짠 코드 모든 곳에 `assert` 를 사용한다. `assert` 는 복구 불가능한 조건이다.(예: 대부분의 함수는 다음과 같은 `assert` 를 가질 수도... `Debug.Assert(myParameter != null);` )
+1. 특정 조건이 반드시 충족되어야 한다고 가정(assertion)하고 짠 코드 모든 곳에 `Assert` 를 사용한다. `Assert` 는 복구 불가능한 조건이다.(예: 대부분의 함수는 다음과 같은 `Assert` 를 가질 수도... `Debug.Assert(myParameter != null);` )
 
 1. 비트 플래그 열거형은 이름 뒤에 `Flags` 를 붙인다.
     
@@ -320,7 +320,7 @@ date: 2024-02-02
 
 1. 디폴트 매개 변수를 사용하는 경우, `null` 이나 `false`, `0` 같이 비트 패턴이 0인 값을 사용한다.
 
-1. 변수 가리기(Variable shadowing)는 허용되지 않는다. 외부 변수가 동일한 이름을 사용중이라면 내부 변수에는 다른 이름을 사용한다.
+1. 변수 가리기(variable shadowing)는 허용되지 않는다. 외부 변수가 동일한 이름을 사용중이라면 내부 변수에는 다른 이름을 사용한다.
 
     ```cs
     public class SomeClass
